@@ -1,0 +1,22 @@
+# Credentials - never commit
+secrets.h
+**/secrets.h
+.env
+
+# Arduino / PlatformIO build output
+build/
+.pio/
+*.elf
+*.hex
+*.bin
+
+# SolidWorks temp / lock files
+~$*
+*.SLDBAK
+*.bak
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

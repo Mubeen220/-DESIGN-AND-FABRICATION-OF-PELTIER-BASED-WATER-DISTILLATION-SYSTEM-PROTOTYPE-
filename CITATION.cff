@@ -1,0 +1,27 @@
+﻿cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Design and Fabrication of a Peltier-Based Water Distillation System (Prototype)"
+type: software
+authors:
+  - family-names: Rubbani
+    given-names: Muhammad Mubeen
+  - family-names: Abdullah
+    given-names: Muhammad
+  - family-names: Abdullah
+    given-names: Salahuddin Muhammad
+repository-code: "https://github.com/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-"
+abstract: >-
+  A compact, chemical-free water distillation prototype that boils contaminated water
+  with a 400 W heater and condenses vapour on a Peltier-cooled (TEC1-12706) inclined
+  aluminium roof. It integrates TDS/pH/turbidity sensing, RFID smart-card dispensing,
+  a semi-automatic tank-cleaning mechanism, and IoT monitoring via ESP32, Firebase,
+  Unity and Google Sheets. BE Mechatronics Final Year Project, Air University, Islamabad.
+keywords:
+  - thermoelectric
+  - Peltier
+  - water distillation
+  - IoT
+  - ESP32
+  - Arduino
+  - water quality
+  - mechatronics
