@@ -1,46 +1,77 @@
-# Peltier-Based Water Distillation System (Prototype)
+<h1 align="center">Peltier-Based Water Distillation System</h1>
 
-**A compact, chemical-free, IoT-monitored water distiller that boils contaminated water with a 400 W heater and condenses the vapour on a thermoelectric (Peltier) cooled roof, with smart-card dispensing, real-time water-quality sensing and a semi-automatic tank-cleaning mechanism.**
-
-Final Year Project · BE Mechatronics (2021–2025) · Department of Mechatronics & Biomedical Engineering, Air University, Islamabad · Supervisor: Dr. Imran Shah
-
-![Arduino Mega](https://img.shields.io/badge/Controller-Arduino%20Mega%202560-00979D?logo=arduino&logoColor=white)
-![ESP32](https://img.shields.io/badge/IoT-ESP32-E7352C?logo=espressif&logoColor=white)
-![Firebase](https://img.shields.io/badge/Cloud-Firebase%20RTDB-FFCA28?logo=firebase&logoColor=black)
-![Unity](https://img.shields.io/badge/Dashboard-Unity-000000?logo=unity&logoColor=white)
-![SolidWorks](https://img.shields.io/badge/CAD-SolidWorks-D52B1E)
-![MATLAB](https://img.shields.io/badge/Modelling-MATLAB%20%2F%20Simulink-0076A8)
-![EasyEDA](https://img.shields.io/badge/Schematic-EasyEDA-1E90FF)
+<p align="center"><img src="docs/images/readme/banner.svg" width="100%" alt="Animated cutaway: dirty water is boiled, condenses on a Peltier-cooled 42 degree roof and collects as clean water"></p>
 
 <p align="center">
-  <img src="docs/images/prototype/prototype-full.jpg" width="48%" alt="Fabricated prototype: insulated processing chamber with twin Peltier heat-sinks, lead-screw tank-cleaning arm and control panel">
-  <img src="docs/images/results/unity-dashboard-live.png" width="48%" alt="Unity dashboard showing live tank levels, temperatures, TDS, pH and turbidity streamed from Firebase">
+  <img src="https://img.shields.io/badge/Arduino%20Mega-00979D?style=for-the-badge&logo=arduino&logoColor=white" alt="Arduino Mega 2560">
+  <img src="https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32">
+  <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase">
+  <img src="https://img.shields.io/badge/Unity-222222?style=for-the-badge&logo=unity&logoColor=white" alt="Unity">
+  <img src="https://img.shields.io/badge/SolidWorks-D52B1E?style=for-the-badge" alt="SolidWorks">
+  <img src="https://img.shields.io/badge/MATLAB%20%2F%20Simulink-0076A8?style=for-the-badge" alt="MATLAB">
 </p>
 
----
+<p align="center">
+  <a href="#demo"><b>Demo</b></a> ·
+  <a href="#team-and-roles"><b>My role</b></a> ·
+  <a href="#how-it-works"><b>How it works</b></a> ·
+  <a href="#results"><b>Results</b></a> ·
+  <a href="#engineering"><b>Engineering</b></a> ·
+  <a href="#getting-started"><b>Build it</b></a> ·
+  <a href="#citation"><b>Cite</b></a>
+</p>
 
-## Highlights
+A working prototype that turns contaminated water into distilled water without chemicals or filters. A 400 W heater boils the feed, a thermoelectric (Peltier) cooled roof condenses the vapour, and RFID cards control who can draw the clean water. Sensors track water quality throughout and stream it to a live Unity dashboard.
 
-| | |
-|---|---|
-| **Distillation** | 400 W resistive heater in a stainless-steel bowl → steam condenses on a 42° inclined aluminium roof cooled by TEC1-12706 Peltier modules with CPU-style heat-pipe sinks |
-| **Measured output** | 50 mL in 16 min ≈ **3.1 mL/min**, about **1.5 L/day** over an 8-hour run |
-| **Water quality** | On-board **TDS, pH and turbidity** sensing; TDS fell from **430 → 31 ppm** and pH rose from **3.5 → 7.0** in the demo (see [Results](#results)) |
-| **Smart dispensing** | MFRC522 **RFID cards** release a fixed 6-second dose per user to cut wastage |
-| **IoT** | Arduino Mega → UART → **ESP32 → Firebase RTDB** → live **Unity dashboard** plus a **Google Sheets** time-series logger |
-| **Maintenance** | **Semi-automatic tank cleaning**: a motor-driven brush lowered into the boiling bowl on a lead screw; the controller raises a "Clean Tank!" alarm once every card has drawn water |
-| **Engineering workflow** | Analytical heat-transfer model → MATLAB/Simulink simulation → SolidWorks CAD → EasyEDA schematic → custom perfboard electronics → fabrication and testing |
-| **Cost** | ≈ PKR 96k–108k for the complete prototype |
+<p align="center"><img src="docs/images/readme/key-results.svg" width="100%" alt="92% lower TDS in the live demo, pH from 3.51 to 7.0, 3.1 mL per minute measured output, telemetry every 2 seconds"></p>
+
+<table>
+  <tr>
+    <td width="39%" align="center"><img src="docs/images/prototype/prototype-full.jpg" width="100%" alt="Fabricated prototype with twin Peltier heat sinks, tank-cleaning arm and control panel"><br><b>The finished prototype</b></td>
+    <td width="61%" align="center"><img src="docs/images/results/unity-dashboard-live.png" width="100%" alt="Unity dashboard with live tank levels, temperatures, TDS, pH and turbidity"><br><b>The live Unity dashboard</b></td>
+  </tr>
+</table>
 
 ## Demo
 
-| Dirty water → processing tank | RFID card → 6 s dispense | Dispensing to the user | Semi-automatic tank cleaning |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/gifs/dirty-to-processing.gif" width="200"> | <img src="docs/gifs/rfid-dispense.gif" width="200"> | <img src="docs/gifs/clean-water-dispense.gif" width="200"> | <img src="docs/gifs/tank-cleaning.gif" width="200"> |
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="docs/gifs/dirty-to-processing.gif" width="200" alt="Feed pump filling the boiling bowl"><br><b>1. Fill</b><br>Feed pump runs</td>
+    <td align="center" width="25%"><img src="docs/gifs/rfid-dispense.gif" width="200" alt="RFID card tap on the reader"><br><b>2. Tap</b><br>RFID card accepted</td>
+    <td align="center" width="25%"><img src="docs/gifs/clean-water-dispense.gif" width="200" alt="Distilled water dispensing into a beaker"><br><b>3. Dispense</b><br>6-second dose</td>
+    <td align="center" width="25%"><img src="docs/gifs/tank-cleaning.gif" width="200" alt="Motorised brush cleaning the bowl"><br><b>4. Clean</b><br>Motorised brush</td>
+  </tr>
+</table>
 
-Full-length clips are in [`media/videos/`](media/videos) (see the [media index](#media-index)).
+Full-length clips are in the [video index](#video-index).
 
----
+## Team and roles
+
+### Muhammad Mubeen Rubbani · Major contributor
+
+[![GitHub](https://img.shields.io/badge/GitHub-Mubeen220-181717?logo=github&logoColor=white)](https://github.com/Mubeen220)
+
+**I carried out the major share of the work on this project**, centred on its electronics, firmware and IoT.
+
+| Area | What I did |
+|---|---|
+| **Circuit design** | Designed the system in Proteus |
+| **RFID dispensing** | Implemented the smart-card scanning system |
+| **Alerts** | Built the notification alerts |
+| **Firmware** | Wrote and tested code, and integrated it into the microcontrollers |
+| **System integration** | Integrated the technical subsystems and ran final testing |
+| **Planning** | Project roadmap, system diagrams and flowcharts |
+
+### Teammates
+
+| Member | Contributions |
+|---|---|
+| **Muhammad Abdullah** | Database collection, component testing, component selection and sourcing, code writing and testing, diagrams, documentation |
+| **Salahuddin Muhammad Abdullah** | Results analysis, semi-automatic tank cleaning, hardware integration planning, roadmap, market feasibility, component selection and sourcing, technical and code integration, documentation |
+
+All three members shared the Peltier research, reports, presentations, flowcharts and final testing.
+
+**Supervisor:** Dr. Imran Shah, Assistant Professor, Department of Mechatronics & Biomedical Engineering, Air University, Islamabad.
 
 ## How it works
 
@@ -63,13 +94,10 @@ flowchart LR
 3. **Condense.** The Peltier modules switch on and steam condenses on the cold, insulated inclined roof. Gravity carries the distillate to the clean-water tank.
 4. **Monitor.** TDS, turbidity, pH, three tank levels and the temperatures are shown on a 20×4 LCD and streamed to the cloud every 2 s.
 5. **Dispense.** An authorised RFID card triggers a fixed 6-second dose. An unknown card is refused.
-6. **Clean.** After all registered users have drawn water, the system shuts its actuators off and sounds a buzzer until the tank is cleaned and the system is reset.
+6. **Clean.** After all registered users have drawn water, the system stops feeding, heating and cooling, and sounds a buzzer until the tank is cleaned and the system is reset.
 
-### Block diagram and control flow
-
-<p align="center">
-  <img src="docs/images/diagrams/block-diagram.png" width="65%" alt="Block diagram">
-</p>
+<details>
+<summary><b>Control logic flowchart</b></summary>
 
 Control logic of the final Arduino Mega firmware. The three branches are checked on every pass of the main loop:
 
@@ -93,22 +121,67 @@ flowchart TD
     B --> O[Every 2 s: send data to ESP32<br/>Firebase, Unity, Google Sheets]
 ```
 
+</details>
+
 <details>
-<summary>Original design flowchart (Blynk-based, from the planning stage)</summary>
+<summary><b>Block diagram</b></summary>
+
+<p align="center"><img src="docs/images/diagrams/block-diagram.png" width="65%" alt="Block diagram"></p>
+
+</details>
+
+<details>
+<summary><b>Original design flowchart</b> (Blynk-based, from the planning stage)</summary>
 
 <p align="center"><img src="docs/images/diagrams/flowchart.png" width="80%" alt="Original design flowchart"></p>
 
 </details>
 
-### Electronics
+## Results
 
-The full schematic, drawn in EasyEDA, covers float/level sensing, three DS18B20 sensors, two TDS/turbidity/pH channels, the 4-channel and 2-channel relay outputs, the RFID reader, the 20×4 I²C LCD, the ESP32 link and a 12 V → 9 V / 5 V LM2596 power stage.
+<p align="center"><img src="docs/images/readme/tds-results.svg" width="85%" alt="TDS before and after: live demo 430.66 to 31-34 ppm, salt water 349 to 29, mud water 122 to 107"></p>
 
-<p align="center"><img src="docs/images/diagrams/schematic.png" width="95%" alt="Full EasyEDA schematic"></p>
+- **Measured:** 50 mL in 16 min = **3.125 mL/min (≈ 0.052 g/s)**, about **1.5 L per 8-hour day**.
+- **Theoretical ceiling:** ≈ 0.16 g/s. The gap comes mostly from heat losses through the chamber walls and from the low COP of the Peltier modules (≈ 0.45) at large temperature differences.
 
----
+<details>
+<summary><b>Full water-quality measurements</b></summary>
 
-## Mechanical design
+**Live demo readings** from the on-board sensors ([video 02](media/videos/02-dirty-water-readings.mp4), [video 03](media/videos/03-clean-water-readings.mp4)):
+
+| Sample | TDS (ppm) | pH | Processing temp | Peltier cold-side temp |
+|---|---|---|---|---|
+| Dirty feed water | **430.66** | **3.51** | 86.0 °C | 37.9 °C |
+| Distilled output | **31.25 – 34.18** | **6.85 – 7.00** | 84.4 °C | 38.4 °C |
+
+That is a **~92 % TDS reduction**, with pH brought into the WHO drinking range (6.5–8.5).
+
+**Thesis test samples:**
+
+| Sample | Stage | TDS (ppm) | pH | Turbidity (NTU)* |
+|---|---|---|---|---|
+| Mud water | Before | 122 | 4.95 | 18 |
+| | After | 107 | 7.5 | 9 |
+| Salt water | Before | 349 | 3.84 | −9.29 |
+| | After | 29 | 6.1 | 11.43 |
+
+\* *The low-cost analog turbidity sensor drifted. Its negative readings show an uncalibrated offset, so the turbidity values should be read as indicative only.*
+
+</details>
+
+<details>
+<summary><b>Dashboard states: water available and not available</b></summary>
+
+<p align="center">
+  <img src="docs/images/results/unity-dashboard-live.png" width="48%" alt="Unity dashboard, water available">
+  <img src="docs/images/results/unity-dashboard-water-not-available.png" width="48%" alt="Unity dashboard, water not available alert">
+</p>
+
+</details>
+
+## Engineering
+
+### Mechanical design
 
 <p align="center">
   <img src="docs/images/cad/assembly-render.png" width="32%" alt="SolidWorks assembly render">
@@ -135,15 +208,19 @@ SolidWorks parts and assemblies are in [`cad/solidworks/`](cad/solidworks). A sh
 
 </details>
 
----
+### Electronics
 
-## Modelling and simulation
+The full schematic, drawn in EasyEDA, covers float/level sensing, three DS18B20 sensors, two TDS/turbidity/pH channels, the 4-channel and 2-channel relay outputs, the RFID reader, the 20×4 I²C LCD, the ESP32 link and a 12 V → 9 V / 5 V LM2596 power stage.
+
+<p align="center"><img src="docs/images/diagrams/schematic.png" width="95%" alt="Full EasyEDA schematic"></p>
+
+### Modelling and simulation
 
 First-order energy balances sized the heater and the condenser. Simulink models then gave the transient behaviour.
 
 | Quantity | Model | Value |
 |---|---|---|
-| Sensible heat, 1 kg water 25 → 100 °C | $Q = m\,c_w\,\Delta T = 1 \times 4180 \times 75$ | 313.5 kJ |
+| Sensible heat, 1 kg water 25 → 100 °C | $Q = m c_w \Delta T = 1 \times 4180 \times 75$ | 313.5 kJ |
 | Time to boil (400 W, η = 0.9) | $t = Q / (\eta P)$ | ≈ 871 s (14.5 min) |
 | Evaporation rate | $\dot m_{evap} = \eta P / L_v = 360 / 2.26\times10^6$ | ≈ 0.159 g/s |
 | Condensation capacity of the roof | $Q = h A \Delta T = 80 \times 0.0434 \times 104.9$ | ≈ 364 W → 0.161 g/s |
@@ -161,61 +238,19 @@ First-order energy balances sized the heater and the condenser. Simulink models 
 
 The raw data and OriginLab projects are in [`analysis/`](analysis).
 
----
+**Prototype cost:** about PKR 96k–108k.
 
-## Results
+## Getting started
 
-### Water quality before and after distillation
+See [`firmware/README.md`](firmware/README.md) for libraries, pin maps, the UART packet format and flashing steps. In short:
 
-**Live demo readings** from the on-board sensors ([video 02](media/videos/02-dirty-water-readings.mp4), [video 03](media/videos/03-clean-water-readings.mp4)):
+1. Flash `firmware/arduino-mega-controller` to an Arduino Mega 2560.
+2. Copy `secrets.example.h` → `secrets.h` in `firmware/esp32-firebase-bridge/...`, add your Firebase and Wi-Fi details, then flash the ESP32.
+3. Wire Mega `TX2/RX2` to ESP32 `RX2/TX2` with a 5 V → 3.3 V level shifter on the Mega TX line, and connect the grounds.
+4. Optionally, paste `cloud/google-apps-script/firebase_to_sheets.gs` into a Google Sheet and add a time-driven trigger.
 
-| Sample | TDS (ppm) | pH | Processing temp | Peltier cold-side temp |
-|---|---|---|---|---|
-| Dirty feed water | **430.66** | **3.51** | 86.0 °C | 37.9 °C |
-| Distilled output | **31.25 – 34.18** | **6.85 – 7.00** | 84.4 °C | 38.4 °C |
-
-That is a **~92 % TDS reduction**, with pH brought into the WHO drinking range (6.5–8.5).
-
-**Thesis test samples:**
-
-| Sample | Stage | TDS (ppm) | pH | Turbidity (NTU)* |
-|---|---|---|---|---|
-| Mud water | Before | 122 | 4.95 | 18 |
-| | After | 107 | 7.5 | 9 |
-| Salt water | Before | 349 | 3.84 | −9.29 |
-| | After | 29 | 6.1 | 11.43 |
-
-\* *The low-cost analog turbidity sensor drifted. Its negative readings show an uncalibrated offset, so the turbidity values should be read as indicative only.*
-
-### Throughput
-
-- **Measured:** 50 mL in 16 min = **3.125 mL/min (≈ 0.052 g/s)**, about **1.5 L per 8-hour day**.
-- **Theoretical ceiling:** ≈ 0.16 g/s. The gap comes mostly from heat losses through the chamber walls and from the low COP of the Peltier modules (≈ 0.45) at large temperature differences.
-
-### IoT monitoring
-
-<p align="center">
-  <img src="docs/images/results/unity-dashboard-live.png" width="48%" alt="Unity dashboard, water available">
-  <img src="docs/images/results/unity-dashboard-water-not-available.png" width="48%" alt="Unity dashboard, water not available alert">
-</p>
-
----
-
-## Limitations and future work
-
-*For researchers building on this work:*
-
-- **Energy efficiency.** Resistive boiling plus thermoelectric condensation is energy-intensive. Heat recovery (pre-heating the feed with the Peltier hot side) and better chamber insulation are the most direct improvements.
-- **Mud-water TDS.** It fell only slightly (122 → 107 ppm), which points to droplet carry-over or splashing reaching the condensate path. A demister or baffle and gentler boiling should help.
-- **Sensor calibration.** The turbidity and pH channels need temperature compensation and multi-point calibration. Some readings were taken on hot water.
-- **Scaling.** More Peltier modules, a larger condensing area, or a hybrid with passive radiative cooling.
-- **Power.** Solar PV with MPPT and battery management, for off-grid sites.
-- **Automation.** A fully automatic cleaning cycle, microbial / heavy-metal sensing, and a mobile app with alerts and predictive maintenance.
-- **Field validation.** Long-duration trials and user studies in the target communities.
-
----
-
-## Repository structure
+<details>
+<summary><b>Repository structure</b></summary>
 
 ```
 ├── firmware/
@@ -231,16 +266,21 @@ That is a **~92 % TDS reduction**, with pH brought into the WHO drinking range (
 └── media/videos/                    # Full-length demo videos
 ```
 
-## Getting started
+</details>
 
-See [`firmware/README.md`](firmware/README.md) for libraries, pin maps, the UART packet format and flashing steps. In short:
+## Limitations and future work
 
-1. Flash `firmware/arduino-mega-controller` to an Arduino Mega 2560.
-2. Copy `secrets.example.h` → `secrets.h` in `firmware/esp32-firebase-bridge/...`, add your Firebase and Wi-Fi details, then flash the ESP32.
-3. Wire Mega `TX2/RX2` to ESP32 `RX2/TX2` with a 5 V → 3.3 V level shifter on the Mega TX line, and connect the grounds.
-4. Optionally, paste `cloud/google-apps-script/firebase_to_sheets.gs` into a Google Sheet and add a time-driven trigger.
+*For researchers building on this work:*
 
-## Media index
+- **Energy efficiency.** Resistive boiling plus thermoelectric condensation is energy-intensive. Heat recovery (pre-heating the feed with the Peltier hot side) and better chamber insulation are the most direct improvements.
+- **Mud-water TDS.** It fell only slightly (122 → 107 ppm), which points to droplet carry-over or splashing reaching the condensate path. A demister or baffle and gentler boiling should help.
+- **Sensor calibration.** The turbidity and pH channels need temperature compensation and multi-point calibration. Some readings were taken on hot water.
+- **Scaling.** More Peltier modules, a larger condensing area, or a hybrid with passive radiative cooling.
+- **Power.** Solar PV with MPPT and battery management, for off-grid sites.
+- **Automation.** A fully automatic cleaning cycle, microbial / heavy-metal sensing, and a mobile app with alerts and predictive maintenance.
+- **Field validation.** Long-duration trials and user studies in the target communities.
+
+## Video index
 
 | # | Video | Shows |
 |---|---|---|
@@ -253,25 +293,6 @@ See [`firmware/README.md`](firmware/README.md) for libraries, pin maps, the UART
 | 07 | [fyp2-prototype-walkthrough](media/videos/07-fyp2-prototype-walkthrough.mp4) | FYP-II prototype: chamber, electronics, Peltier sinks |
 | 08 | [fyp2-lcd-temperature-readings](media/videos/08-fyp2-lcd-temperature-readings.mp4) | FYP-II LCD readings |
 | 09 | [cad-assembly-animation](media/videos/09-cad-assembly-animation.mp4) | SolidWorks assembly animation |
-
-## Team
-
-### My role: Muhammad Mubeen Rubbani ([@Mubeen220](https://github.com/Mubeen220))
-
-Embedded systems, electronics and IoT:
-
-- **Individual work:** Proteus circuit design, the RFID smart-card dispensing system, and notification alerts.
-- **Firmware (shared):** code writing and testing with Muhammad Abdullah; code integration into the microcontrollers with Salahuddin Muhammad Abdullah.
-- **Integration (shared):** integration of the technical subsystems, project roadmap, system diagrams and final testing.
-
-### Teammates
-
-- **Muhammad Abdullah:** database collection, component testing, component selection and sourcing, code writing and testing, diagrams, documentation.
-- **Salahuddin Muhammad Abdullah:** results analysis, semi-automatic tank cleaning, hardware integration planning, market feasibility, component selection and sourcing, code integration, documentation.
-
-All three members shared the Peltier research, reports and presentations, flowcharts and final testing. Roles follow the work-division table in the project thesis.
-
-Supervised by **Dr. Imran Shah** (Assistant Professor), Department of Mechatronics & Biomedical Engineering, Air University, Islamabad.
 
 ## Citation
 

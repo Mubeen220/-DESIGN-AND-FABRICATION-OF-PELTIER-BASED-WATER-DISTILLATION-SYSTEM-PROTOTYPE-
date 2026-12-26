@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 430" role="img" aria-label="Peltier-Based Water Distillation System">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071426"/><stop offset="1" stop-color="#0c3a57"/></linearGradient>
+<linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+<style>.s{fill:none;stroke:#e2e8f0;stroke-width:4;stroke-linecap:round;opacity:.35;animation:s 2.7s linear infinite}.d{fill:#67e8f9;animation:d 3s ease-in infinite}.h{animation:h 1.6s ease-in-out infinite alternate}
+@keyframes s{0%{transform:translateY(12px);opacity:0}50%{opacity:.75}100%{transform:translateY(-26px);opacity:0}}
+@keyframes d{0%{transform:translate(0,0);opacity:0}15%{opacity:1}80%{transform:translate(158px,142px);opacity:1}100%{transform:translate(205px,165px);opacity:0}}
+@keyframes h{from{opacity:.55}to{opacity:1}}@media(prefers-reduced-motion:reduce){.s,.d,.h{animation:none}}</style>
+<rect width="1280" height="430" rx="18" fill="url(#b)"/>
+<g font-family="Segoe UI,Helvetica,Arial,sans-serif"><text x="60" y="92" font-size="19" font-weight="600" letter-spacing="2.5" fill="#7dd3fc">MECHATRONICS FINAL YEAR PROJECT</text>
+<text x="58" y="165" font-size="56" font-weight="700" fill="#f8fafc">Peltier-Based Water</text>
+<text x="58" y="230" font-size="56" font-weight="700" fill="url(#t)">Distillation System</text>
+<text x="60" y="284" font-size="23" fill="#cbd5e1">Boils contaminated water, condenses it on a</text>
+<text x="60" y="315" font-size="23" fill="#cbd5e1">thermoelectric roof and reports live to the cloud.</text>
+<text x="60" y="371" font-size="19" fill="#94a3b8">Air University, Islamabad  ·  2021–2025</text></g>
+<rect x="735" y="225" width="112" height="135" rx="6" fill="#0f2740" stroke="#7dd3fc" stroke-opacity=".6" stroke-width="2"/>
+<rect x="738" y="265" width="106" height="92" rx="4" fill="#a16207" opacity=".75"/>
+<path d="M860 120L1060 300V360H860Z" fill="#0b1c30" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
+<path d="M853 113L1066 305" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+<g transform="translate(918 171) rotate(42)"><rect x="-26" y="-14" width="52" height="10" rx="2" fill="#22d3ee"/><rect x="-22" y="-50" width="3" height="36" fill="#94a3b8"/><rect x="-15" y="-50" width="3" height="36" fill="#94a3b8"/><rect x="-8" y="-50" width="3" height="36" fill="#94a3b8"/><rect x="-1" y="-50" width="3" height="36" fill="#94a3b8"/><rect x="6" y="-50" width="3" height="36" fill="#94a3b8"/><rect x="13" y="-50" width="3" height="36" fill="#94a3b8"/><rect x="20" y="-50" width="3" height="36" fill="#94a3b8"/><rect x="-28" y="-62" width="56" height="12" rx="3" fill="#334155" stroke="#64748b"/></g><g transform="translate(995 240) rotate(42)"><rect x="-26" y="-14" width="52" height="10" rx="2" fill="#22d3ee"/><rect x="-22" y="-50" width="3" height="36" fill="#94a3b8"/><rect x="-15" y="-50" width="3" height="36" fill="#94a3b8"/><rect x="-8" y="-50" width="3" height="36" fill="#94a3b8"/><rect x="-1" y="-50" width="3" height="36" fill="#94a3b8"/><rect x="6" y="-50" width="3" height="36" fill="#94a3b8"/><rect x="13" y="-50" width="3" height="36" fill="#94a3b8"/><rect x="20" y="-50" width="3" height="36" fill="#94a3b8"/><rect x="-28" y="-62" width="56" height="12" rx="3" fill="#334155" stroke="#64748b"/></g>
+<path d="M880 293H985Q978 336 932 336T880 293Z" fill="#38bdf8" opacity=".8" stroke="#e2e8f0" stroke-width="2"/>
+<rect class="h" x="897" y="342" width="70" height="9" rx="4" fill="#f97316"/><path class="s" style="animation-delay:0s" d="M905 285q-9 -14 0 -28t0 -28" /><path class="s" style="animation-delay:0.9s" d="M930 285q-9 -14 0 -28t0 -28" /><path class="s" style="animation-delay:1.8s" d="M955 285q-9 -14 0 -28t0 -28" /><circle class="d" style="animation-delay:0s" cx="885" cy="152" r="4.5"/><circle class="d" style="animation-delay:1s" cx="885" cy="152" r="4.5"/><circle class="d" style="animation-delay:2s" cx="885" cy="152" r="4.5"/>
+<rect x="1073" y="225" width="122" height="135" rx="6" fill="#0f2740" stroke="#7dd3fc" stroke-opacity=".6" stroke-width="2"/>
+<rect x="1076" y="292" width="116" height="65" rx="4" fill="#22d3ee" opacity=".75"/>
+<g font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#cbd5e1" text-anchor="middle"><text x="791" y="386">Dirty water</text><text x="960" y="386">400 W boiler</text><text x="1134" y="386">Clean water</text><text x="1112" y="150" fill="#67e8f9">Peltier-cooled</text><text x="1112" y="171" fill="#67e8f9">42° roof</text></g></svg>
