@@ -36,10 +36,10 @@ A working prototype that turns contaminated water into distilled water without c
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="docs/gifs/dirty-to-processing.gif" width="200" alt="Feed pump filling the boiling bowl"><br><b>1. Fill</b><br>Feed pump runs</td>
-    <td align="center" width="25%"><img src="docs/gifs/rfid-dispense.gif" width="200" alt="RFID card tap on the reader"><br><b>2. Tap</b><br>RFID card accepted</td>
-    <td align="center" width="25%"><img src="docs/gifs/clean-water-dispense.gif" width="200" alt="Distilled water dispensing into a beaker"><br><b>3. Dispense</b><br>6-second dose</td>
-    <td align="center" width="25%"><img src="docs/gifs/tank-cleaning.gif" width="200" alt="Motorised brush cleaning the bowl"><br><b>4. Clean</b><br>Motorised brush</td>
+    <td align="center" width="25%"><img src="docs/gifs/dirty-to-processing.gif" width="170" alt="Feed pump filling the boiling bowl"><br><b>1. Fill</b><br>Feed pump runs</td>
+    <td align="center" width="25%"><img src="docs/gifs/rfid-dispense.gif" width="170" alt="RFID card tap on the reader"><br><b>2. Tap</b><br>RFID card accepted</td>
+    <td align="center" width="25%"><img src="docs/gifs/clean-water-dispense.gif" width="170" alt="Distilled water dispensing into a beaker"><br><b>3. Dispense</b><br>6-second dose</td>
+    <td align="center" width="25%"><img src="docs/gifs/tank-cleaning.gif" width="170" alt="Motorised brush cleaning the bowl"><br><b>4. Clean</b><br>Motorised brush</td>
   </tr>
 </table>
 
@@ -75,19 +75,7 @@ All three members shared the Peltier research, reports, presentations, flowchart
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Dirty water tank] -- pump --> B[Processing tank<br/>400 W heater, stainless bowl]
-    B -- steam --> C[42° aluminium roof<br/>cooled by Peltier TEC1-12706]
-    C -- condensate --> D[Clean water tank]
-    D -- RFID-gated pump --> E[User]
-    S[TDS · pH · Turbidity<br/>DS18B20 temps · level sensors] --> M[Arduino Mega<br/>control and safety logic]
-    M -- relays --> A & B & C & D
-    M -- UART packet --> W[ESP32]
-    W -- Wi-Fi --> F[(Firebase RTDB)]
-    F --> U[Unity dashboard]
-    F --> G[Google Apps Script → Google Sheets log]
-```
+<p align="center"><img src="docs/images/readme/architecture.svg" width="100%" alt="System architecture: water path from dirty tank to user, Arduino Mega control with sensors and relays, and ESP32 to Firebase to Unity and Google Sheets"></p>
 
 1. **Fill.** When the dirty-water tank has water and the processing tank is low, the dirty-water pump runs.
 2. **Boil.** The heater runs until the processing water passes the temperature threshold (80 °C in firmware; about 84–86 °C was observed in operation).
