@@ -201,11 +201,50 @@ First-order energy balances sized the heater and the condenser. Simulink models 
 
 The raw data and OriginLab projects are in [`analysis/`](analysis).
 
-**Prototype cost:** about PKR 96k–108k.
+### Parts and cost
+
+The complete prototype cost about **PKR 96k–108k**.
+
+<details>
+<summary><b>Parts list with prices</b></summary>
+
+| Part | Qty | Price (PKR) |
+|---|:---:|---:|
+| **Control and IoT** |  |  |
+| Arduino Mega 2560 | 1 | 4,000 |
+| ESP32 | 1 | 1,350 |
+| 4-channel relay module | 1 | 400 |
+| 2-channel relay module | 1 | 300 |
+| LCD 20×4 with I²C driver | 1 | 1,800 |
+| MFRC522 RFID module | 1 | 650 |
+| RFID cards | 4 | 400 |
+| LM2596 buck converter | 2 | 900 |
+| **Sensors** |  |  |
+| pH sensor | 1 | 7,500 |
+| TDS sensor | 1 | 3,000 |
+| Turbidity sensor | 1 | 2,500 |
+| Float / level sensors† | 3 | 2,400 |
+| DS18B20 temperature sensor | 3 | 1,050 |
+| **Thermal and mechanical** |  |  |
+| Peltier modules with heat sinks | 1 set | 7,500 |
+| Resistive heating element, 400 W | 1 | 3,500 |
+| Cleaning mechanism (motor and brush) | 1 | 8,000 |
+| Water pumps | – | 1,200 |
+| Processing tank metalwork* | – | 15,000 |
+| Wooden base* | – | 2,000 |
+| Connectors, resistors, transistors, etc.* | – | 3,500 |
+| Welding, labour and travel* | – | 20,000–25,000 |
+| **Sum of listed items** | | **86,950–91,950** |
+
+\* *Estimated.* Prices are from the 2024–25 build in Pakistan. The project thesis gives a total of about PKR 96k–108k, which is higher than the items it lists. You will also need a 12 V DC supply (10 A or more), which is not priced here.
+
+† The price is misprinted in the thesis ("2,40000"); it is read here as PKR 2,400.
+
+</details>
 
 ## Getting started
 
-See [`firmware/README.md`](firmware/README.md) for libraries, pin maps, the UART packet format and flashing steps. In short:
+See [`firmware/README.md`](firmware/README.md) for libraries, pin maps, the UART packet format and flashing steps. The parts are listed under [Parts and cost](#parts-and-cost). In short:
 
 1. Flash `firmware/arduino-mega-controller` to an Arduino Mega 2560.
 2. Copy `secrets.example.h` → `secrets.h` in `firmware/esp32-firebase-bridge/...`, add your Firebase and Wi-Fi details, then flash the ESP32.
