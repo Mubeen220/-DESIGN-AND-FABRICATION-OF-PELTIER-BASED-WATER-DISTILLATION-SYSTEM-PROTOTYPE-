@@ -68,9 +68,37 @@ flowchart LR
 ### Block diagram and control flow
 
 <p align="center">
-  <img src="docs/images/diagrams/block-diagram.png" width="55%" alt="Block diagram">
-  <img src="docs/images/diagrams/flowchart.png" width="42%" alt="Control flowchart">
+  <img src="docs/images/diagrams/block-diagram.png" width="65%" alt="Block diagram">
 </p>
+
+Control logic of the final Arduino Mega firmware. The three branches are checked on every pass of the main loop:
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Read levels, temperatures<br/>and water quality]
+    B --> C{Processing tank<br/>above level threshold?}
+    C -- No --> D{Dirty water<br/>available?}
+    D -- Yes --> E[Feed pump ON]
+    D -- No --> F[Feed pump OFF]
+    C -- Yes --> G{Water above 80 °C?}
+    G -- No --> H[Heater ON<br/>Peltier OFF]
+    G -- Yes --> I[Heater OFF<br/>Peltier ON]
+    B --> J{RFID card scanned?}
+    J -- Authorised --> K[Dispense clean water<br/>for 6 seconds]
+    J -- Unknown --> L[Access denied]
+    K --> M{All registered users<br/>served?}
+    M -- Yes --> N[Clean Tank alarm<br/>distillation stopped]
+    N -- Reset button --> A
+    M -- No --> B
+    B --> O[Every 2 s: send data to ESP32<br/>Firebase, Unity, Google Sheets]
+```
+
+<details>
+<summary>Original design flowchart (Blynk-based, from the planning stage)</summary>
+
+<p align="center"><img src="docs/images/diagrams/flowchart.png" width="80%" alt="Original design flowchart"></p>
+
+</details>
 
 ### Electronics
 
@@ -228,9 +256,20 @@ See [`firmware/README.md`](firmware/README.md) for libraries, pin maps, the UART
 
 ## Team
 
-- **Muhammad Mubeen Rubbani**: [@Mubeen220](https://github.com/Mubeen220)
-- **Muhammad Abdullah**
-- **Salahuddin Muhammad Abdullah**
+### My role: Muhammad Mubeen Rubbani ([@Mubeen220](https://github.com/Mubeen220))
+
+Embedded systems, electronics and IoT:
+
+- **Individual work:** Proteus circuit design, the RFID smart-card dispensing system, and notification alerts.
+- **Firmware (shared):** code writing and testing with Muhammad Abdullah; code integration into the microcontrollers with Salahuddin Muhammad Abdullah.
+- **Integration (shared):** integration of the technical subsystems, project roadmap, system diagrams and final testing.
+
+### Teammates
+
+- **Muhammad Abdullah:** database collection, component testing, component selection and sourcing, code writing and testing, diagrams, documentation.
+- **Salahuddin Muhammad Abdullah:** results analysis, semi-automatic tank cleaning, hardware integration planning, market feasibility, component selection and sourcing, code integration, documentation.
+
+All three members shared the Peltier research, reports and presentations, flowcharts and final testing. Roles follow the work-division table in the project thesis.
 
 Supervised by **Dr. Imran Shah** (Assistant Professor), Department of Mechatronics & Biomedical Engineering, Air University, Islamabad.
 
