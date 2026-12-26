@@ -13,7 +13,6 @@
 
 <p align="center">
   <a href="#demo"><b>Demo</b></a> ·
-  <a href="#team-and-roles"><b>My role</b></a> ·
   <a href="#how-it-works"><b>How it works</b></a> ·
   <a href="#results"><b>Results</b></a> ·
   <a href="#engineering"><b>Engineering</b></a> ·
@@ -36,42 +35,15 @@ A working prototype that turns contaminated water into distilled water without c
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="docs/gifs/dirty-to-processing.gif" width="170" alt="Feed pump filling the boiling bowl"><br><b>1. Fill</b><br>Feed pump runs</td>
-    <td align="center" width="25%"><img src="docs/gifs/rfid-dispense.gif" width="170" alt="RFID card tap on the reader"><br><b>2. Tap</b><br>RFID card accepted</td>
-    <td align="center" width="25%"><img src="docs/gifs/clean-water-dispense.gif" width="170" alt="Distilled water dispensing into a beaker"><br><b>3. Dispense</b><br>6-second dose</td>
-    <td align="center" width="25%"><img src="docs/gifs/tank-cleaning.gif" width="170" alt="Motorised brush cleaning the bowl"><br><b>4. Clean</b><br>Motorised brush</td>
+    <td align="center" width="20%"><img src="docs/gifs/dirty-to-processing.gif" width="135" alt="Feed pump filling the boiling bowl"><br><b>1. Fill</b><br>Feed pump runs</td>
+    <td align="center" width="20%"><img src="docs/gifs/distillate-output.gif" width="135" alt="Distilled water dripping from the outlet into a beaker"><br><b>2. Distil</b><br>Clean water drips out</td>
+    <td align="center" width="20%"><img src="docs/gifs/rfid-dispense.gif" width="135" alt="RFID card tap on the reader"><br><b>3. Tap</b><br>RFID card accepted</td>
+    <td align="center" width="20%"><img src="docs/gifs/clean-water-dispense.gif" width="135" alt="Distilled water dispensing into a beaker"><br><b>4. Dispense</b><br>6-second dose</td>
+    <td align="center" width="20%"><img src="docs/gifs/tank-cleaning.gif" width="135" alt="Motorised brush cleaning the bowl"><br><b>5. Clean</b><br>Motorised brush</td>
   </tr>
 </table>
 
 Full-length clips are in the [video index](#video-index).
-
-## Team and roles
-
-### Muhammad Mubeen Rubbani · Major contributor
-
-[![GitHub](https://img.shields.io/badge/GitHub-Mubeen220-181717?logo=github&logoColor=white)](https://github.com/Mubeen220)
-
-**I carried out the major share of the work on this project**, centred on its electronics, firmware and IoT.
-
-| Area | What I did |
-|---|---|
-| **Circuit design** | Designed the system in Proteus |
-| **RFID dispensing** | Implemented the smart-card scanning system |
-| **Alerts** | Built the notification alerts |
-| **Firmware** | Wrote and tested code, and integrated it into the microcontrollers |
-| **System integration** | Integrated the technical subsystems and ran final testing |
-| **Planning** | Project roadmap, system diagrams and flowcharts |
-
-### Teammates
-
-| Member | Contributions |
-|---|---|
-| **Muhammad Abdullah** | Database collection, component testing, component selection and sourcing, code writing and testing, diagrams, documentation |
-| **Salahuddin Muhammad Abdullah** | Results analysis, semi-automatic tank cleaning, hardware integration planning, roadmap, market feasibility, component selection and sourcing, technical and code integration, documentation |
-
-All three members shared the Peltier research, reports, presentations, flowcharts and final testing.
-
-**Supervisor:** Dr. Imran Shah, Assistant Professor, Department of Mechatronics & Biomedical Engineering, Air University, Islamabad.
 
 ## How it works
 
@@ -177,6 +149,8 @@ That is a **~92 % TDS reduction**, with pH brought into the WHO drinking range (
   <img src="docs/images/cad/isometric-render.png" width="32%" alt="Isometric render with Peltier pads">
 </p>
 
+<p align="center"><img src="docs/gifs/cad-assembly.gif" width="85%" alt="SolidWorks assembly animation"></p>
+
 - **Processing chamber:** powder-coated steel body for insulation, with a stainless-steel boiling bowl and the heater underneath.
 - **Condensation roof:** 1 mm aluminium inclined at **42°**, so the condensing area is larger and droplets run down to the collection side. The plate area is about 0.07 m².
 - **Cooling:** two TEC1-12706 modules (12 V, 4–6 A) with 120 mm fan / heat-pipe sinks on the hot side. The cold side reached **−4.9 °C** in an open-air bench test.
@@ -193,6 +167,7 @@ SolidWorks parts and assemblies are in [`cad/solidworks/`](cad/solidworks). A sh
 | <img src="docs/images/prototype/body-and-tanks.jpg" width="260"><br>Body and acrylic tanks | <img src="docs/images/prototype/processing-tank-boiling-bowl.jpg" width="260"><br>Processing tank / boiling bowl | <img src="docs/images/prototype/peltier-condensation-roof.jpg" width="260"><br>Insulated condensation roof |
 | <img src="docs/images/prototype/water-quality-sensors.jpg" width="260"><br>TDS, turbidity and pH probes | <img src="docs/images/prototype/sensor-interface-pcb.jpg" width="260"><br>Sensor interface board | <img src="docs/images/prototype/controller-pcb-mega-relays.jpg" width="260"><br>Mega controller and relays |
 | <img src="docs/images/prototype/control-panel-wiring.jpg" width="260"><br>Bench integration | <img src="docs/images/prototype/tank-cleaning-mechanism.jpg" width="260"><br>Tank-cleaning mechanism | <img src="docs/images/prototype/lcd-front-panel.png" width="260"><br>Front-panel LCD |
+| <img src="docs/images/prototype/peltier-cold-side-test.png" width="200"><br>Peltier cold-side bench test | <img src="docs/images/prototype/lcd-fyp2-readings.jpg" width="260"><br>FYP-II LCD readings | <img src="docs/images/cad/heatsink-render.png" width="260"><br>Heat-sink CAD model |
 
 </details>
 
@@ -281,6 +256,9 @@ See [`firmware/README.md`](firmware/README.md) for libraries, pin maps, the UART
 | 07 | [fyp2-prototype-walkthrough](media/videos/07-fyp2-prototype-walkthrough.mp4) | FYP-II prototype: chamber, electronics, Peltier sinks |
 | 08 | [fyp2-lcd-temperature-readings](media/videos/08-fyp2-lcd-temperature-readings.mp4) | FYP-II LCD readings |
 | 09 | [cad-assembly-animation](media/videos/09-cad-assembly-animation.mp4) | SolidWorks assembly animation |
+| 10 | [distillate-output](media/videos/10-distillate-output.mp4) | Distilled water dripping from the outlet into a beaker |
+| 11 | [peltier-cold-side-test](media/videos/11-peltier-cold-side-test.mp4) | Bench test of a TEC1-12706 module's cold side |
+| 12 | [fyp2-rough-body-setup](media/videos/12-fyp2-rough-body-setup.mp4) | Early FYP-II body, heat sinks and electronics |
 
 ## Citation
 
@@ -297,3 +275,7 @@ If this work helps your research, please cite it (see [`CITATION.cff`](CITATION.
 ```
 
 The project supports UN SDG 6 (Clean Water and Sanitation), SDG 7 (Affordable and Clean Energy), SDG 12 (Responsible Consumption and Production) and SDG 13 (Climate Action).
+
+## Team
+
+**Muhammad Mubeen Rubbani** ([@Mubeen220](https://github.com/Mubeen220), major contributor) with Muhammad Abdullah and Salahuddin Muhammad Abdullah. Supervised by Dr. Imran Shah, Air University, Islamabad.
