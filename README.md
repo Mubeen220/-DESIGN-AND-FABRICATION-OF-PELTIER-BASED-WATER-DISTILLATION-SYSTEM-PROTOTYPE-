@@ -35,7 +35,7 @@ A working prototype that turns contaminated water into distilled water without c
 
 ### Watch the full walkthrough (2 min)
 
-<p align="center"><a href="media/videos/00-full-demo.mp4"><img src="docs/images/readme/full-demo-poster.jpg" width="100%" alt="Play the full demo video: from dirty water to clean water in 10 steps"></a></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/00-full-demo.mp4"><img src="docs/images/readme/full-demo-poster.jpg" width="100%" alt="Play the full demo video: from dirty water to clean water in 10 steps"></a></p>
 
 All 10 steps in one video: test the dirty water, fill, boil, condense, collect, test again, monitor live, tap a card, dispense and clean. It has on-screen captions and no sound.
 
@@ -115,7 +115,7 @@ flowchart TD
 <details>
 <summary><b>Full water-quality measurements</b></summary>
 
-**Live demo readings** from the on-board sensors ([video 02](media/videos/02-dirty-water-readings.mp4), [video 03](media/videos/03-clean-water-readings.mp4)):
+**Live demo readings** from the on-board sensors ([video 02](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/02-dirty-water-readings.mp4), [video 03](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/03-clean-water-readings.mp4)):
 
 | Sample | TDS (ppm) | pH | Processing temp | Peltier cold-side temp |
 |---|---|---|---|---|
@@ -165,7 +165,7 @@ That is a **~92 % TDS reduction**, with pH brought into the WHO drinking range (
 - **Tanks:** transparent acrylic dirty-water and clean-water tanks, so the process is visible.
 - **Cleaning mechanism:** a DC motor with a brush disc on a lead-screw / linear-rod carriage, lowered into the bowl and switched from the control panel.
 
-SolidWorks parts and assemblies are in [`cad/solidworks/`](cad/solidworks). A short assembly animation is in [`media/videos/09-cad-assembly-animation.mp4`](media/videos/09-cad-assembly-animation.mp4).
+SolidWorks parts and assemblies are in [`cad/solidworks/`](cad/solidworks). A short assembly animation is in [`media/videos/09-cad-assembly-animation.mp4`](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/09-cad-assembly-animation.mp4).
 
 <details>
 <summary><b>Fabrication photos</b></summary>
@@ -294,19 +294,19 @@ See [`firmware/README.md`](firmware/README.md) for libraries, pin maps, the UART
 
 | # | Video | Shows |
 |---|---|---|
-| 00 | [**full-demo**](media/videos/00-full-demo.mp4) | **Complete captioned walkthrough of all 10 steps (2 min)** |
-| 01 | [dirty-to-processing-tank](media/videos/01-dirty-to-processing-tank.mp4) | Feed pump filling the boiling bowl |
-| 02 | [dirty-water-readings](media/videos/02-dirty-water-readings.mp4) | LCD: TDS 430.66 ppm, pH 3.51, temperatures |
-| 03 | [clean-water-readings](media/videos/03-clean-water-readings.mp4) | LCD: TDS ≈ 31–34 ppm, pH 6.85–7.00 |
-| 04 | [rfid-card-access](media/videos/04-rfid-card-access.mp4) | Card tap → "Dispensing Water for 6 Seconds" → "Dispense Done" |
-| 05 | [rfid-dispense-to-customer](media/videos/05-rfid-dispense-to-customer.mp4) | Distilled water dispensed into a beaker |
-| 06 | [semi-automatic-tank-cleaning](media/videos/06-semi-automatic-tank-cleaning.mp4) | Lead-screw brush cleaning the boiling bowl |
-| 07 | [fyp2-prototype-walkthrough](media/videos/07-fyp2-prototype-walkthrough.mp4) | FYP-II prototype: chamber, electronics, Peltier sinks |
-| 08 | [fyp2-lcd-temperature-readings](media/videos/08-fyp2-lcd-temperature-readings.mp4) | FYP-II LCD readings |
-| 09 | [cad-assembly-animation](media/videos/09-cad-assembly-animation.mp4) | SolidWorks assembly animation |
-| 10 | [distillate-output](media/videos/10-distillate-output.mp4) | Distilled water dripping from the outlet into a beaker |
-| 11 | [peltier-cold-side-test](media/videos/11-peltier-cold-side-test.mp4) | Bench test of a TEC1-12706 module's cold side |
-| 12 | [fyp2-rough-body-setup](media/videos/12-fyp2-rough-body-setup.mp4) | Early FYP-II body, heat sinks and electronics |
+| 00 | [**full-demo**](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/00-full-demo.mp4) | **Complete captioned walkthrough of all 10 steps (2 min)** |
+| 01 | [dirty-to-processing-tank](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/01-dirty-to-processing-tank.mp4) | Feed pump filling the boiling bowl |
+| 02 | [dirty-water-readings](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/02-dirty-water-readings.mp4) | LCD: TDS 430.66 ppm, pH 3.51, temperatures |
+| 03 | [clean-water-readings](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/03-clean-water-readings.mp4) | LCD: TDS ≈ 31–34 ppm, pH 6.85–7.00 |
+| 04 | [rfid-card-access](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/04-rfid-card-access.mp4) | Card tap → "Dispensing Water for 6 Seconds" → "Dispense Done" |
+| 05 | [rfid-dispense-to-customer](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/05-rfid-dispense-to-customer.mp4) | Distilled water dispensed into a beaker |
+| 06 | [semi-automatic-tank-cleaning](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/06-semi-automatic-tank-cleaning.mp4) | Lead-screw brush cleaning the boiling bowl |
+| 07 | [fyp2-prototype-walkthrough](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/07-fyp2-prototype-walkthrough.mp4) | FYP-II prototype: chamber, electronics, Peltier sinks |
+| 08 | [fyp2-lcd-temperature-readings](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/08-fyp2-lcd-temperature-readings.mp4) | FYP-II LCD readings |
+| 09 | [cad-assembly-animation](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/09-cad-assembly-animation.mp4) | SolidWorks assembly animation |
+| 10 | [distillate-output](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/10-distillate-output.mp4) | Distilled water dripping from the outlet into a beaker |
+| 11 | [peltier-cold-side-test](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/11-peltier-cold-side-test.mp4) | Bench test of a TEC1-12706 module's cold side |
+| 12 | [fyp2-rough-body-setup](https://cdn.jsdelivr.net/gh/Mubeen220/PELTIER-BASED-WATER-DISTILLATION-SYSTEM-PROTOTYPE-@main/media/videos/12-fyp2-rough-body-setup.mp4) | Early FYP-II body, heat sinks and electronics |
 
 ## Citation
 
