@@ -33,6 +33,14 @@ A working prototype that turns contaminated water into distilled water without c
 
 ## Demo
 
+### Watch the full walkthrough (2 min)
+
+<p align="center"><a href="media/videos/00-full-demo.mp4"><img src="docs/images/readme/full-demo-poster.jpg" width="100%" alt="Play the full demo video: from dirty water to clean water in 10 steps"></a></p>
+
+All 10 steps in one video: test the dirty water, fill, boil, condense, collect, test again, monitor live, tap a card, dispense and clean. It has on-screen captions and no sound.
+
+### Quick look
+
 <table>
   <tr>
     <td align="center" width="20%"><img src="docs/gifs/dirty-to-processing.gif" width="135" alt="Feed pump filling the boiling bowl"><br><b>1. Fill</b><br>Feed pump runs</td>
@@ -43,7 +51,7 @@ A working prototype that turns contaminated water into distilled water without c
   </tr>
 </table>
 
-Full-length clips are in the [video index](#video-index).
+The original clips are in the [video index](#video-index).
 
 ## How it works
 
@@ -286,6 +294,7 @@ See [`firmware/README.md`](firmware/README.md) for libraries, pin maps, the UART
 
 | # | Video | Shows |
 |---|---|---|
+| 00 | [**full-demo**](media/videos/00-full-demo.mp4) | **Complete captioned walkthrough of all 10 steps (2 min)** |
 | 01 | [dirty-to-processing-tank](media/videos/01-dirty-to-processing-tank.mp4) | Feed pump filling the boiling bowl |
 | 02 | [dirty-water-readings](media/videos/02-dirty-water-readings.mp4) | LCD: TDS 430.66 ppm, pH 3.51, temperatures |
 | 03 | [clean-water-readings](media/videos/03-clean-water-readings.mp4) | LCD: TDS ≈ 31–34 ppm, pH 6.85–7.00 |
